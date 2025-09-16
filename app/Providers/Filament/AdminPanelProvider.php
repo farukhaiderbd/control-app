@@ -54,6 +54,14 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->authMiddleware([
                 Authenticate::class,
-            ]);
+            ])
+            ->renderHook(
+                'panels::head.end',
+                fn () => view('partials.custom-head')
+            )
+            ->renderHook(
+                'panels::body.end',
+                fn () => view('partials.custom-scripts')
+            );;
     }
 }
